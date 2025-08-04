@@ -1,0 +1,71 @@
+{
+  "app": {
+    "environment": "production",
+    "logLevel": "warn"
+  },
+  "signalR": {
+    "url": "https://integration-bridge.yourdomain.com/hubs/outbound-events",
+    "subscriptionId": "your-production-tenant-id",
+    "logLevel": "warn"
+  },
+  "webhook": {
+    "secret": "your-webhook-secret-here",
+    "cors": {
+      "origin": ["https://yourdomain.com"],
+      "credentials": true
+    },
+    "rateLimit": {
+      "windowMs": 300000,
+      "max": 200
+    }
+  },
+  "database": {
+    "events": {
+      "path": "/var/lib/baseadapter/events.db"
+    },
+    "records": {
+      "path": "/var/lib/baseadapter/records.db"
+    }
+  },
+  "externalService": {
+    "enabled": true,
+    "config": {
+      "baseUrl": "https://your-api.yourdomain.com",
+      "timeout": 60000,
+      "retries": 5,
+      "auth": {
+        "type": "bearer",
+        "token": "your-api-token-here"
+      }
+    }
+  },
+  "processing": {
+    "batchSize": 20,
+    "concurrency": 10,
+    "timeout": 120000
+  },
+  "autoRetry": {
+    "intervalMinutes": 15,
+    "batchSize": 100
+  },
+  "cleanup": {
+    "intervalHours": 12,
+    "retentionDays": 90
+  },
+  "logging": {
+    "level": "warn",
+    "console": {
+      "colorize": false
+    },
+    "file": {
+      "enabled": true,
+      "filename": "/var/log/baseadapter/app.log",
+      "maxSize": "50m",
+      "maxFiles": 10
+    }
+  },
+  "monitoring": {
+    "enabled": true,
+    "metricsPort": 9090
+  }
+}
