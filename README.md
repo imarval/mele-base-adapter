@@ -1,28 +1,27 @@
-# BaseAdapter - Node.js Integration Client
+# BaseAdapter - Node.js Cliente de integración
 
-A robust, production-ready integration adapter for connecting custom Node.js applications to IntegrationBridge. Built with Clean Architecture principles and supports both SignalR real-time communication and HTTP webhooks.
+Un adaptador de integración robusto y listo para producción que conecta aplicaciones personalizadas de Node.js con IntegrationBridge. Construido con principios de Arquitectura Limpia y soporta tanto comunicación en tiempo real con SignalR como webhooks HTTP.
 
-## Features
+## Características
 
-- **🏗️ Clean Architecture**: Separation of concerns with Domain, Application, and Infrastructure layers
-- **🔄 Dual Communication**: Support for SignalR (real-time) and HTTP webhooks
-- **📦 SQLite Persistence**: Local event and record storage with automatic cleanup
-- **🔄 Automatic Retries**: Configurable retry logic for failed events
-- **📊 Monitoring**: Built-in health checks, metrics, and statistics
-- **🎯 Type Safety**: Full TypeScript definitions included
-- **🔧 Extensible**: Easy to extend with custom external service implementations
-- **🚀 Production Ready**: Comprehensive logging, error handling, and graceful shutdown
+- **🏗️ Clean Architecture**: Separación de responsabilidades con capas de Dominio, Aplicación e Infraestructura
+- **🔄 Comunicación Dual**: Soporte para SignalR (tiempo real) y webhooks HTTP
+- **📦 Persistencia**: Almacenamiento local de eventos y registros con limpieza automática
+- **🔄 Reintentos Automáticos**: Lógica de reintentos configurable para eventos fallidos
+- **📊 Monitoreo**: Chequeos de salud, métricas y estadísticas incorporadas
+- **🎯 Seguridad de Tipos**: Definiciones completas de TypeScript incluidas
+- **🔧 Extensible**: Fácil de extender con implementaciones personalizadas de servicios externos
+- **🚀 Listo para Producción**: Comprehensive logging, error handling, and graceful shutdown
 
-## Quick Start
+## Inicio Rápido
 
-### Installation
+### Instalación
 
 ```bash
 npm install @integrationbridge/base-adapter
 ```
 
-### Basic Usage
-
+### Uso Básico
 ```javascript
 const { BaseAdapter } = require('@integrationbridge/base-adapter');
 
@@ -50,7 +49,7 @@ async function main() {
 main().catch(console.error);
 ```
 
-## Architecture
+## Arquitectura
 
 ```
 BaseAdapter/
@@ -71,15 +70,15 @@ BaseAdapter/
 └── examples/                # Usage examples
 ```
 
-## Configuration
+## Configuración
 
-The adapter uses a hierarchical configuration system supporting JSON files and environment variables.
+El adaptador utiliza un sistema de configuración jerárquico que soporta archivos JSON y variables de entorno.
 
-### Configuration Files
+### Archivos de Configuración
 
-Create configuration files in the `config/` directory:
+Crea archivos de configuración en el directorio `config/`:
 
-**config/default.json** (base configuration):
+**config/default.json** (configuración base):
 ```json
 {
   "signalR": {
@@ -103,7 +102,7 @@ Create configuration files in the `config/` directory:
 }
 ```
 
-**config/production.json** (production overrides):
+**config/production.json** (sobreescrituras para producción):
 ```json
 {
   "signalR": {
@@ -119,9 +118,9 @@ Create configuration files in the `config/` directory:
 }
 ```
 
-### Environment Variables
+### Variables de Entorno
 
-Override configuration with environment variables:
+Sobrescribe la configuración con variables de entorno:
 
 ```bash
 export SIGNALR_URL="https://your-signalr-hub.com/hubs/outbound-events"
@@ -131,12 +130,11 @@ export WEBHOOK_SECRET="your-webhook-secret"
 export LOG_LEVEL="info"
 ```
 
-## Communication Methods
+## Métodos de Comunicación
 
 ### SignalR (Real-time)
 
-Receive events in real-time via SignalR connection:
-
+Recibe eventos en tiempo real mediante conexión SignalR:
 ```javascript
 const adapter = new BaseAdapter({
   signalR: {
@@ -150,7 +148,7 @@ const adapter = new BaseAdapter({
 
 ### HTTP Webhooks
 
-Receive events via HTTP POST requests:
+Recibe eventos mediante peticiones HTTP POST:
 
 ```javascript
 const adapter = new BaseAdapter({
@@ -164,12 +162,11 @@ const adapter = new BaseAdapter({
 });
 ```
 
-Send events to: `POST http://your-server:3000/webhook/events`
+Envía eventos a: `POST http://your-server:3000/webhook/events`
 
-## Custom External Service Integration
+## Integración con Servicios Externos Personalizados
 
-Extend the `BaseExternalService` to integrate with your custom application:
-
+Extiende `BaseExternalService` para integrar con tu aplicación personalizada:
 ```javascript
 const { BaseAdapter, BaseExternalService } = require('@integrationbridge/base-adapter');
 
@@ -204,11 +201,11 @@ const adapter = new BaseAdapter();
 adapter.setExternalService(new MyAppService(config, logger));
 ```
 
-## Event Processing
+## Procesamiento de Eventos
 
-### Integration Events
+### Eventos de Integración
 
-Events follow the IntegrationBridge format:
+Los eventos siguen el formato de IntegrationBridge:
 
 ```javascript
 {
@@ -237,9 +234,9 @@ Events follow the IntegrationBridge format:
 }
 ```
 
-### Custom Event Handlers
+### Manejadores de Eventos Personalizados
 
-Add custom logic for event processing:
+Añade lógica personalizada para el procesamiento de eventos:
 
 ```javascript
 // Global event handler
@@ -257,7 +254,7 @@ const result = await adapter.processEvent(eventData);
 console.log('Processing result:', result);
 ```
 
-## Monitoring and Operations
+## Monitoreo y Operaciones
 
 ### Health Checks
 
@@ -266,8 +263,7 @@ const health = await adapter.getHealth();
 console.log('Health status:', health.status); // healthy, degraded, unhealthy
 ```
 
-### Status Information
-
+### Información de Estado
 ```javascript
 const status = await adapter.getStatus();
 console.log('Adapter status:', {
@@ -278,7 +274,7 @@ console.log('Adapter status:', {
 });
 ```
 
-### Processing Statistics
+### Estadísticas de Procesamiento
 
 ```javascript
 const fromDate = new Date(Date.now() - 24 * 60 * 60 * 1000); // 24 hours ago
@@ -288,7 +284,7 @@ const stats = await adapter.getStatistics(fromDate, toDate);
 console.log('Processing statistics:', stats);
 ```
 
-### Retry Failed Events
+### Reintentar Eventos Fallidos
 
 ```javascript
 const retryResult = await adapter.retryFailedEvents({
@@ -301,40 +297,40 @@ console.log(`Retried ${retryResult.successful} events successfully`);
 
 ## API Endpoints
 
-When webhook server is enabled, these endpoints are available:
+Cuando el servidor webhook está activo, estos endpoints están disponibles:
 
-- `POST /webhook/events` - Receive integration events
+- `POST /webhook/events` - Recibe eventos de integración
 - `GET /health` - Health check endpoint
-- `GET /status` - Detailed status information
+- `GET /status` - Información detallada de estado
 - `POST /webhook/test` - Test endpoint
 
-## Database
+## Base de Datos
 
-The adapter uses SQLite for local persistence:
+El adaptador usa SQLite para persistencia local:
 
-### Events Database
-- Stores all received integration events
-- Tracks processing status and retry counts
-- Automatic cleanup of processed events
+### Base de Datos de Eventos
+- Almacena todos los eventos de integración recibidos
+- Rastrea estado de procesamiento y conteo de reintentos
+- Limpieza automática de eventos procesados
 
-### Records Database  
-- Stores processed custom records
-- Maintains relationships and metadata
-- Supports search and filtering
+### Base de Datos de Registros
+- Almacena registros personalizados procesados
+- Mantiene relaciones y metadatos
+- Soporta búsqueda y filtrado
 
-## Error Handling and Retries
+## Manejo de Errores y Reintentos
 
-### Automatic Retries
-- Failed events are automatically retried
-- Configurable retry count and delay
-- Exponential backoff support
+### Reintentos Automáticos
+- Los eventos fallidos se reintentan automáticamente
+- Conteo de reintentos y demora configurables
+- Soporte para retroceso exponencial
 
-### Error Logging
-- Comprehensive error logging with context
-- Structured logging format
-- Multiple log levels and transports
+### Registro de Errores
+- Registro de errores completo con contexto
+- Formato de logs estructurado
+- Múltiples niveles de log y transportes
 
-## Production Deployment
+## Despliegue en Producción
 
 ### Docker
 
@@ -387,7 +383,7 @@ services:
 }
 ```
 
-## Testing
+## Pruebas
 
 ### Unit Tests
 
@@ -428,32 +424,28 @@ curl -X POST http://localhost:3000/webhook/events \
   }'
 ```
 
-## Troubleshooting
+## Solución de Problemas
 
-### Common Issues
+### Problemas Comunes
 
-1. **SignalR Connection Fails**
-   - Check URL and network connectivity
-   - Verify subscription ID
-   - Check firewall settings
+1. **Falla la Conexión SignalR**
+- Verifica URL y conectividad de red
+- Confirma ID de suscripción
+- Revisa configuración de firewall
+  
+2. **Webhook no Recibe Eventos**
+   - Verifica que el puerto no esté en uso
+   - Revisa configuración de firewall y red
+   - Valida registro de URL webhook en API Integracion
 
-2. **Webhook Not Receiving Events**
-   - Verify port is not in use
-   - Check firewall and network configuration
-   - Validate webhook URL registration in IntegrationBridge
+3. **High Memory Usage**
+   - Reduce tamaño de lote en configuración
+   - Activa limpieza automática
+   - Monitorea tamaño de cola de eventos
 
-3. **Database Permission Errors**
-   - Ensure write permissions to data directory
-   - Check disk space availability
+### Registro de Depuración
 
-4. **High Memory Usage**
-   - Reduce batch size in configuration
-   - Enable automatic cleanup
-   - Monitor event queue size
-
-### Debug Logging
-
-Enable debug logging for troubleshooting:
+Activa registro de depuración para solución de problemas:
 
 ```javascript
 const adapter = new BaseAdapter({
@@ -464,47 +456,31 @@ const adapter = new BaseAdapter({
 });
 ```
 
-### Performance Monitoring
+### Monitoreo de Rendimiento
 
-Monitor key metrics:
-- Event processing rate
-- Queue depth
-- Memory usage
-- Database size
-- Error rates
+Monitorea métricas clave:
+- Tasa de procesamiento de eventos
+- Uso de memoria
+- Tasa de errores
 
-## Examples
+## Ejemplos
 
-See the `examples/` directory for complete usage examples:
+Consulta el directorio `examples/` para ejemplos completos de uso:
 
-- `basic-usage.js` - Basic adapter setup
-- `custom-external-service.js` - Custom service integration
-- `webhook-only.js` - HTTP webhook only setup
-- `signalr-only.js` - SignalR only setup
+- `basic-usage.js` - Configuración básica del adaptador
+- `custom-external-service.js` - Integración de servicio personalizado
+- `webhook-only.js` - Configuración solo con webhook
+- `signalr-only.js` - Configuración solo con SignalR
 
-## API Reference
+## Referencia de API
 
-### BaseAdapter Class
-
-#### Methods
-
-- `constructor(config)` - Create adapter instance
-- `initialize()` - Initialize all components
-- `start()` - Start the adapter
-- `stop()` - Stop the adapter gracefully
-- `getStatus()` - Get current status
-- `getHealth()` - Get health information
-- `processEvent(eventData)` - Process event manually
-- `retryFailedEvents(options)` - Retry failed events
-- `getStatistics(fromDate, toDate)` - Get processing statistics
-- `setExternalService(service)` - Set custom external service
-- `onEvent(handler)` - Add event handler
+### Clase BaseAdapter
 
 ### Configuration Options
 
-See the configuration files in `config/` for complete reference.
+Consulta los archivos de configuración en `config/` para referencia completa.
 
-## Contributing
+## Contribución
 
 1. Fork the repository
 2. Create feature branch (`git checkout -b feature/amazing-feature`)
@@ -515,9 +491,4 @@ See the configuration files in `config/` for complete reference.
 ## License
 
 MIT License - see [LICENSE](LICENSE) file for details.
-
-## Support
-
-- GitHub Issues: [Report issues](https://github.com/your-org/integration-bridge-adapters/issues)
-- Documentation: [Full documentation](https://docs.your-org.com/integration-bridge)
-- Examples: See `examples/` directory
+---
